@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server"
+import { senzaChiave } from "@/lib/api/sanitize"
 
 const NASA_BASE_URL = "https://api.nasa.gov/neo/rest/v1/feed" as const
 
@@ -39,7 +40,7 @@ export const GET = async (request: NextRequest): Promise<NextResponse> => {
 
   const data: unknown = await response.json()
 
-  return NextResponse.json(data, {
+  return NextResponse.json(senzaChiave(data), {
     headers: {
       "Cache-Control": "public, s-maxage=900, stale-while-revalidate=1800",
     },
